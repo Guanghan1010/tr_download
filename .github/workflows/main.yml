@@ -6,8 +6,14 @@ jobs:
     steps:
       - name: Pull and Save Image
         run: |
-          docker pull linuxserver/transmission:version-3.00
-          docker save -o tr3.tar linuxserver/transmission:version-3.00
+          # 1. 拉取千真万确存在的 LinuxServer 3.00 正确版本
+          docker pull linuxserver/transmission:3.00-r8-ls151
+          
+          # 2. 顺手把它重命名为官方纯净版，这样你的群晖 Compose 不需要改任何代码
+          docker tag linuxserver/transmission:3.00-r8-ls151 transmission:3.00-alpine
+          
+          # 3. 稳稳地打包
+          docker save -o tr3.tar transmission:3.00-alpine
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
